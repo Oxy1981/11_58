@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Форми: стилізація та обробка даних</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#cbd5e1;--ac:#2563eb;--ok:#16a34a;--er:#dc2626;--okbg:#dcfce7;--erbg:#fee2e2;--cb:#e2e8f0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mut:#94a3b8;--bd:#475569;--ac:#60a5fa;--ok:#4ade80;--er:#f87171;--okbg:#14532d;--erbg:#7f1d1d;--cb:#334155;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mut:#94a3b8;--bd:#475569;--ac:#60a5fa;--ok:#4ade80;--er:#f87171;--okbg:#14532d;--erbg:#7f1d1d;--cb:#334155;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 2px}h2{font-size:1.2rem;margin:0 0 10px}h3{font-size:1.02rem;margin:18px 0 6px}
+.sub{color:var(--mut);margin:0 0 14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+nav button{flex:1;min-width:90px;padding:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.card.ok{border-color:var(--ok)}.card.bad{border-color:var(--er)}
+code{background:var(--cb);padding:1px 5px;border-radius:5px;font-size:.92em}
+pre{background:var(--cb);padding:12px;border-radius:8px;overflow-x:auto;margin:8px 0;font-size:.9rem;line-height:1.7;white-space:pre-wrap}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--cb)}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+label.o{display:block;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer}
+label.o:hover{border-color:var(--ac)}
+select,input[type=text]{font:inherit;padding:6px 8px;border:2px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);max-width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.row>span{flex:1;min-width:200px}
+.btn{padding:10px 18px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.fb{margin-top:10px;padding:8px 10px;border-radius:8px;font-size:.93rem}.fb.ok{background:var(--okbg)}.fb.bad{background:var(--erbg)}
+.hint{margin:10px 0;padding:8px 10px;border-radius:8px;background:var(--cb);font-size:.93rem}.hb{padding:10px 14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;cursor:pointer}.hb:disabled{opacity:.5;cursor:not-allowed}
+.pts{float:right;color:var(--mut);font-size:.85rem}
+.ord{list-style:none;padding:0}.ord li{display:flex;gap:8px;align-items:center;border:1px solid var(--bd);border-radius:8px;padding:6px 10px}.ord li span{flex:1}
+.ord button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:6px;cursor:pointer;padding:2px 9px}
+.demo label{display:block;font-weight:600}
+.demo input[type=email]{display:block;width:100%;padding:10px 12px;margin:6px 0 4px;border:2px solid var(--bd);border-radius:8px;font:inherit;background:var(--card);color:var(--tx)}
+.demo input[type=email]::placeholder{color:#94a3b8;font-style:italic}
+.demo input[type=email]:focus{border-color:var(--ac);outline:none}
+.demo input[type=email]:not(:placeholder-shown):valid{border-color:var(--ok)}
+.demo input[type=email]:not(:placeholder-shown):invalid{border-color:var(--er)}
+.demo input[type=checkbox]{accent-color:#2563eb}
+.big{font-size:2.4rem;font-weight:800;margin:4px 0}
+.bar{height:12px;background:var(--cb);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+</style>
+</head>
+<body>
+<main>
+<h1>Форми у вебі: стилізація та обробка даних</h1>
+<p class="sub">Інтерактив для 11 класу · Тренажер — 4 бали, Тест — 8 балів, разом 12 балів</p>
+<nav id="nav"></nav>
+
+<section id="s0" class="on">
+<div class="card"><h2>Блок 1. Стилізація елементів форми в CSS</h2>
+<p>Поля <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code> за замовчуванням оформлює ОС і браузер, тож на Windows, macOS і смартфоні форма виглядає по-різному. Щоб привести її до єдиного стилю:</p>
+<ul>
+<li><code>display: block; width: 100%;</code> — підпис і поле розташовуються одне під одним.</li>
+<li><code>box-sizing: border-box;</code> — padding і border не збільшують ширину поля понад 100%.</li>
+<li><code>font-family: inherit; font-size: 16px;</code> — поля самі не наслідують шрифт <code>body</code>.</li>
+<li>Селектори атрибутів: <code>input[type="text"]</code> стилізує лише текстові поля, не зачіпаючи чекбокси й радіокнопки.</li>
+</ul>
+<pre>input[type="text"],
+input[type="email"],
+textarea, select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  box-sizing: border-box;
+}</pre>
+<ul>
+<li><code>resize: vertical;</code> (або <code>none</code>) — обмежує розтягування <code>&lt;textarea&gt;</code>.</li>
+<li><code>cursor: pointer;</code> — курсор-«рука» для кнопок, підписів, чекбоксів.</li>
+<li><code>::placeholder</code> — колір і стиль тексту-підказки.</li>
+<li><code>accent-color</code> — один рядок змінює колір галочок і перемикачів.</li>
+</ul></div>
+
+<div class="card"><h2>Блок 2. Псевдокласи стану та валідації</h2>
+<div class="tw"><table><tr><th>Псевдоклас</th><th>Коли спрацьовує</th><th>Приклад</th></tr>
+<tr><td><code>:focus</code></td><td>Клік у поле або перехід клавішею Tab</td><td>Рамка акцентного кольору</td></tr>
+<tr><td><code>:hover</code></td><td>Курсор наведено на елемент</td><td>Інший відтінок кнопки</td></tr>
+<tr><td><code>:valid</code></td><td>Дані відповідають атрибутам (<code>type</code>, <code>required</code>, <code>pattern</code>, <code>min/max</code>)</td><td>Зелена рамка</td></tr>
+<tr><td><code>:invalid</code></td><td>Дані не відповідають формату</td><td>Червона рамка; поєднують з <code>:not(:placeholder-shown)</code>, щоб порожня форма не світилася червоним</td></tr>
+<tr><td><code>:checked</code></td><td>Чекбокс або радіокнопку обрано</td><td><code>input:checked + label</code> жирним</td></tr>
+<tr><td><code>:disabled</code></td><td>Елемент заблоковано атрибутом <code>disabled</code></td><td>Сірий фон, <code>cursor: not-allowed</code></td></tr></table></div>
+<h3>Спробуйте самі</h3>
+<div class="demo"><label for="d">Електронна пошта</label>
+<input id="d" type="email" placeholder="name@example.com">
+<label style="font-weight:400"><input type="checkbox"> Погоджуюсь з умовами (accent-color)</label></div>
+<p class="sub">Клацніть у поле, введіть адресу без @, а потім коректну.</p></div>
+
+<div class="card"><h2>Блок 3. Як відбувається обробка даних веб-форм</h2>
+<p><b>Етап 1. Клієнтська валідація.</b> Браузер перевіряє дані за HTML5-атрибутами (<code>required</code>, <code>type="email"</code>, <code>minlength</code>, <code>pattern</code>) і, за потреби, JavaScript. Є помилка — відправлення блокується. Мета — миттєво повідомити про одруківку без навантаження на сервер.</p>
+<p><b>Етап 2. Формування й відправлення запиту.</b> Дані збираються в пари <code>name=value</code> (наприклад, <code>username=Olena&amp;role=designer</code>). Поля без атрибута <code>name</code> на сервер не передаються! Запит іде на адресу з <code>action</code> методом <code>method</code>:</p>
+<div class="tw"><table><tr><th></th><th>GET</th><th>POST</th></tr>
+<tr><td>Передача</td><td>В URL після <code>?</code></td><td>У тілі HTTP-запиту</td></tr>
+<tr><td>Видимість</td><td>В адресному рядку й історії</td><td>Прихована в адресному рядку</td></tr>
+<tr><td>Обсяг</td><td>Обмежений довжиною URL (~2048 символів), лише текст</td><td>Практично без обмежень, файли (<code>multipart/form-data</code>)</td></tr>
+<tr><td>Застосування</td><td>Пошук, фільтри, пагінація</td><td>Логін/пароль, реєстрація, оплата, повідомлення, файли</td></tr></table></div>
+<p><b>Етап 3. Серверна обробка й відповідь.</b> Скрипт (PHP, Python, Node.js, C# тощо) приймає пари ключ=значення. Сервер повторно перевіряє дані (клієнтську перевірку можна обійти через DevTools), очищує їх від шкідливого коду (захист від XSS і SQL-ін’єкцій), шифрує паролі, виконує дію (запис у БД, лист адміністратору) і повертає код стану (<code>200 OK</code>, <code>302 Found</code>) та нову HTML-сторінку.</p>
+<p class="sub">Перевірити реальне відправлення можна у вкладці Network (Мережа) DevTools.</p>
+<button class="btn" onclick="go(1)">До тренажера →</button></div>
+</section>
+
+<section id="s1"><div id="tr"></div>
+<div class="card"><button class="btn" onclick="go(2)">До тесту →</button> <span id="trs" style="margin-left:10px;font-weight:700"></span></div></section>
+
+<section id="s2"><div id="te"></div>
+<div class="card"><button class="btn" id="fin" onclick="finish()">Завершити тест</button> <span id="tes" style="margin-left:10px;font-weight:700"></span></div></section>
+
+<section id="s3"><div class="card" id="as"></div></section>
+</main>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+var f=function(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>')};
+function shuf(a){var b=a.slice();do{b.sort(function(){return Math.random()-.5})}while(a.length>1&&b.every(function(x,i){return x===a[i]}));return b}
+
+var TR=[
+{t:'match',q:'Поєднайте псевдоклас із ситуацією, у якій він спрацьовує.',p:[[':focus','Користувач клікнув у поле або натиснув Tab'],[':hover','Курсор миші наведено на елемент'],[':valid','Дані відповідають атрибутам поля'],[':disabled','Елемент заблоковано атрибутом disabled']],h:'Згадайте таблицю з теорії: Tab, наведення миші, коректні дані, атрибут disabled.',e:':focus — поле в фокусі, :hover — наведення, :valid — коректні дані, :disabled — заблокований елемент.'},
+{t:'fill',q:'Заповніть пропуски в CSS-коді форми.',code:1,parts:['input[type="text"], textarea {\n  width: 100%;\n  ',': border-box;\n  font-family: ','; \n}\ntextarea { ',': vertical; }\ninput[type="checkbox"] { ',': #2563eb; }'],o:[['box-sizing','box-shadow','display'],['inherit','default','none'],['resize','overflow','cursor'],['accent-color','color','background']],a:['box-sizing','inherit','resize','accent-color'],h:'Рамка й відступи не мають збільшувати ширину; шрифт беремо від батьківського елемента; textarea розтягується лише по вертикалі; колір галочок — «акцентний».',e:'box-sizing: border-box; font-family: inherit; resize: vertical; accent-color.'},
+{t:'order',q:'Розташуйте етапи обробки форми в правильному порядку.',items:['Клієнтська валідація в браузері','Формування пар name=value і відправлення запиту на action','Серверна валідація та очищення даних','Виконання дії (наприклад, запис у базу даних)','Відповідь сервера: код стану й нова HTML-сторінка'],h:'Почніть із перевірки в браузері, а закінчіть відповіддю сервера.',e:'Спершу перевіряє браузер, потім іде запит, сервер перевіряє знову, виконує дію й відповідає.'},
+{t:'match',q:'Який метод — GET чи POST — відповідає твердженню?',p:[['Дані видно в адресному рядку','GET'],['Підходить для передачі пароля','POST'],['Використовують для пошукового рядка й фільтрів','GET'],['Дозволяє надсилати файли (multipart/form-data)','POST'],['Обсяг обмежений довжиною URL','GET'],['Дані передаються в тілі запиту','POST']],h:'GET — усе, що видно в URL; POST — приховане, великі обсяги, паролі й файли.',e:'GET — дані в URL (пошук, фільтри); POST — у тілі запиту (паролі, файли, оплата).'}
+];
+
+var TE=[
+{p:1,t:'single',q:'Яка властивість запобігає збільшенню ширини поля через padding і border?',o:['box-sizing: border-box','display: block','resize: none','accent-color'],a:0,e:'border-box включає відступи й рамку в задану ширину.'},
+{p:1,t:'single',q:'Чому поле форми без атрибута `name` не потрапить на сервер?',o:['Бо браузер вважає його заблокованим','Бо дані збираються в пари name=value','Бо воно не пройшло валідацію','Бо method має бути POST'],a:1,e:'Сервер отримує пари name=value, а без name пари немає.'},
+{p:1,t:'single',q:'Який селектор стилізує лише текстові поля, не зачіпаючи чекбокси й радіокнопки?',o:['input:text','input[type="text"]','input.text','#text'],a:1,e:'Селектор за атрибутом точно «прицілюється» на потрібний тип.'},
+{p:1,t:'multi',q:'Оберіть усі правильні твердження про метод GET.',o:['Дані додаються в URL після знака ?','Дані зберігаються в історії браузера','Підходить для фільтрів інтернет-магазину','Підходить для передачі пароля','Без обмеження обсягу передає файли'],a:[0,1,2],e:'GET відкритий і обмежений довжиною URL, тому паролі й файли — лише POST.'},
+{p:1,t:'match',q:'Поєднайте CSS-можливість із її дією.',p:[['resize: none','Забороняє розтягувати textarea'],['cursor: pointer','Показує курсор-«руку»'],['::placeholder','Змінює стиль тексту-підказки'],['accent-color','Змінює колір галочок і радіокнопок']],e:'Кожна властивість має чітке призначення в UX форми.'},
+{p:1,t:'fill',q:'Заповніть пропуски у реченні.',parts:['Підсвітити поле, у яке клікнув користувач, дозволяє псевдоклас ',', а стилізувати обраний чекбокс — ','.'],o:[[':focus',':hover',':valid'],[':checked',':disabled',':invalid']],a:[':focus',':checked'],e:':focus — поле в фокусі, :checked — обраний чекбокс чи радіокнопка.'},
+{p:.5,t:'tf',q:'Якщо є клієнтська валідація, серверну перевірку даних можна не робити.',a:false,e:'Клієнтську перевірку можна обійти через DevTools, тому сервер перевіряє знову.'},
+{p:.5,t:'tf',q:'Псевдоклас `:invalid` доцільно поєднувати з `:not(:placeholder-shown)`, щоб порожня форма не світилася червоним.',a:true,e:'Так помилка підсвічується лише після введення даних.'},
+{p:.5,t:'text',q:'Який атрибут тегу `<form>` задає адресу скрипта-обробника? (одне слово)',a:['action'],e:'Атрибут action містить адресу, на яку відправляються дані.'},
+{p:.5,t:'text',q:'Який HTTP-метод слід використати у формі авторизації (логін і пароль)? (одне слово)',a:['post'],e:'POST передає дані приховано в тілі запиту.'}
+];
+
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+function init(list){list.forEach(function(q){if(q.t==='order')q.cur=shuf(q.items);if(q.t==='match')q.ro=shuf(uniq(q.p.map(function(x){return x[1]})))})}
+init(TR);init(TE);
+TE.forEach(function(q,i){q.w=i<6?1:.5});
+
+function body(q,id){
+ var h='<p><b>'+f(q.q)+'</b></p>',i;
+ if(q.t==='single')q.o.forEach(function(o,j){h+='<label class="o"><input type="radio" name="'+id+'" value="'+j+'"> '+f(o)+'</label>'});
+ if(q.t==='multi'){h+='<p class="sub">Можливо кілька відповідей.</p>';q.o.forEach(function(o,j){h+='<label class="o"><input type="checkbox" name="'+id+'" value="'+j+'"> '+f(o)+'</label>'})}
+ if(q.t==='tf'){h+='<label class="o"><input type="radio" name="'+id+'" value="1"> Правильно</label><label class="o"><input type="radio" name="'+id+'" value="0"> Неправильно</label>'}
+ if(q.t==='text')h+='<input type="text" id="'+id+'-0" autocomplete="off" placeholder="Ваша відповідь">';
+ if(q.t==='match')q.p.forEach(function(r,j){h+='<div class="row"><span>'+f(r[0])+'</span><select id="'+id+'-'+j+'"><option value="">— оберіть —</option>'+q.ro.map(function(o){return'<option>'+esc(o)+'</option>'}).join('')+'</select></div>'});
+ if(q.t==='fill'){var s='';q.parts.forEach(function(p,j){s+=esc(p);if(j<q.o.length)s+='<select id="'+id+'-'+j+'"><option value="">…</option>'+q.o[j].map(function(o){return'<option>'+esc(o)+'</option>'}).join('')+'</select>'});h+=q.code?'<pre>'+s+'</pre>':'<p>'+s+'</p>'}
+ if(q.t==='order')h+='<ul class="ord" id="'+id+'-l"></ul>';
+ return h}
+function drawOrder(q,id){var l=$('#'+id+'-l');if(!l)return;l.innerHTML=q.cur.map(function(x,i){return'<li><span>'+(i+1)+'. '+f(x)+'</span><button type="button" onclick="mv(\''+id+'\','+i+',-1)" aria-label="Вгору">▲</button><button type="button" onclick="mv(\''+id+'\','+i+',1)" aria-label="Вниз">▼</button></li>'}).join('')}
+var REG={};
+function mv(id,i,d){var q=REG[id],j=i+d;if(j<0||j>=q.cur.length)return;var t=q.cur[i];q.cur[i]=q.cur[j];q.cur[j]=t;drawOrder(q,id)}
+function ok(q,id){
+ var i,c;
+ if(q.t==='single'||q.t==='tf'){c=document.querySelector('input[name="'+id+'"]:checked');if(!c)return false;return q.t==='single'?+c.value===q.a:(c.value==='1')===q.a}
+ if(q.t==='multi'){var v=[].slice.call(document.querySelectorAll('input[name="'+id+'"]:checked')).map(function(x){return+x.value});return v.join()===q.a.join()}
+ if(q.t==='text')return q.a.indexOf($('#'+id+'-0').value.trim().toLowerCase())>-1;
+ if(q.t==='match')return q.p.every(function(r,j){return $('#'+id+'-'+j).value===r[1]});
+ if(q.t==='fill')return q.a.every(function(a,j){return $('#'+id+'-'+j).value===a});
+ if(q.t==='order')return q.cur.join('|')===q.items.join('|');
+ return false}
+function lock(id){document.querySelectorAll('#c-'+id+' input,#c-'+id+' select,#c-'+id+' button').forEach(function(x){x.disabled=true})}
+function mark(q,id,good,pts){var c=$('#c-'+id);c.classList.add(good?'ok':'bad');var d=document.createElement('div');d.className='fb '+(good?'ok':'bad');d.innerHTML=(good?'✔ Правильно. ':'✘ Неправильно. ')+f(q.e);c.appendChild(d);lock(id)}
+
+var TRS={},TES=null,TRDONE=0;
+function buildTr(){var h='';TR.forEach(function(q,i){var id='tr'+i;REG[id]=q;h+='<div class="card" id="c-'+id+'"><span class="pts">1 бал</span><h3 style="margin-top:0">Завдання '+(i+1)+'</h3>'+body(q,id)+'<div class="hint" id="h-'+id+'" style="display:none">💡 '+f(q.h)+'</div><button class="btn" onclick="chk('+i+')">Перевірити</button> <button type="button" class="hb" onclick="hint(\''+id+'\')">💡 Підказка</button></div>'});$('#tr').innerHTML='<div class="card"><h2>Тренажер (4 бали)</h2><p class="sub">Кожне завдання — до 1 бала. Правильна відповідь з першої спроби — 1 бал, з другої — 0,5 бала. Підказка доступна завжди й на бали не впливає.</p></div>'+h;TR.forEach(function(q,i){drawOrder(q,'tr'+i)})}
+var TRA={};
+function hint(id){$('#h-'+id).style.display='block'}
+function chk(i){var id='tr'+i;if(id in TRS)return;var q=TR[i],g=ok(q,id);TRA[id]=(TRA[id]||0)+1;var old=$('#c-'+id+' .fb');if(old)old.remove();
+ if(g){TRS[id]=TRA[id]===1?1:.5;mark(q,id,true);$('#c-'+id+' .btn').remove()}
+ else if(TRA[id]===1){var d=document.createElement('div');d.className='fb bad';d.textContent='✘ Не зовсім. Скористайтеся підказкою й спробуйте ще раз — за правильну відповідь з другої спроби буде 0,5 бала.';$('#c-'+id).appendChild(d);$('#c-'+id+' .btn').textContent='Друга спроба'}
+ else{TRS[id]=0;mark(q,id,false);$('#c-'+id+' .btn').remove()}
+ var s=0,n=0;for(var k in TRS){s+=TRS[k];n++}$('#trs').textContent='Тренажер: '+nv(s)+' з 4 ('+n+'/4 виконано)'}
+function trScore(){var s=0;for(var k in TRS)s+=TRS[k];return s}
+
+function buildTe(){var h='';TE.forEach(function(q,i){var id='te'+i;REG[id]=q;h+='<div class="card" id="c-'+id+'"><span class="pts">'+(q.w===1?'1 бал':'0,5 бала')+'</span><h3 style="margin-top:0">Завдання '+(i+1)+'</h3>'+body(q,id)+'</div>'});$('#te').innerHTML='<div class="card"><h2>Тест (8 балів)</h2><p class="sub">10 завдань: завдання 1–6 — по 1 балу, 7–10 — по 0,5 бала. Бал нараховується за повністю правильну відповідь.</p></div>'+h;TE.forEach(function(q,i){drawOrder(q,'te'+i)})}
+function finish(){if(TES!==null)return;var s=0;TE.forEach(function(q,i){var id='te'+i,g=ok(q,id);if(g)s+=q.w;q.good=g;mark(q,id,g)});TES=s;$('#fin').disabled=true;$('#tes').textContent='Тест: '+String(s).replace('.',',')+' з 8';go(3,1)}
+
+function nv(n){return String(n).replace('.',',')}
+function assess(){
+ var a=$('#as'),t=trScore(),n=Object.keys(TRS).length;
+ if(TES===null&&n<4){a.innerHTML='<h2>Оцінка</h2><p>Виконайте тренажер (4 завдання) і завершіть тест — тут з’явиться ваш результат.</p><p class="sub">Тренажер: '+n+'/4 виконано · Тест: не завершено</p>';return}
+ if(TES===null){a.innerHTML='<h2>Оцінка</h2><p>Тренажер: <b>'+nv(t)+' з 4</b>. Завершіть тест, щоб побачити підсумок.</p>';return}
+ var tot=t+TES,g=Math.round(tot),lv=g>=10?'Високий рівень':g>=7?'Достатній рівень':g>=4?'Середній рівень':'Початковий рівень';
+ var miss=[];TR.forEach(function(q,i){if(TRS['tr'+i]<1)miss.push('Тренажер, завдання '+(i+1))});TE.forEach(function(q,i){if(!q.good)miss.push('Тест, завдання '+(i+1))});
+ a.innerHTML='<h2>Оцінка</h2><div class="tw"><table><tr><th>Розділ</th><th>Балів</th><th>Максимум</th></tr><tr><td>Тренажер</td><td>'+nv(t)+'</td><td>4</td></tr><tr><td>Тест</td><td>'+nv(TES)+'</td><td>8</td></tr><tr><th>Разом</th><th>'+nv(tot)+'</th><th>12</th></tr></table></div><div class="big">'+g+' / 12</div><div class="bar"><i style="width:'+(tot/12*100)+'%"></i></div><p><b>'+lv+'.</b> Оцінка за 12-бальною шкалою — сума балів, округлена до цілого.</p>'+(miss.length?'<p>Варто повторити: '+miss.join('; ')+'.</p>':'<p>Усі завдання виконано правильно. Відмінно!</p>')+'<button class="btn" onclick="location.reload()">Пройти ще раз</button>'}
+
+var names=['Теорія','Тренажер','Тест','Оцінка'];
+function go(n,silent){document.querySelectorAll('section').forEach(function(s,i){s.classList.toggle('on',i===n)});document.querySelectorAll('#nav button').forEach(function(b,i){b.classList.toggle('on',i===n)});if(n===3)assess();window.scrollTo(0,0)}
+$('#nav').innerHTML=names.map(function(x,i){return'<button type="button" onclick="go('+i+')"'+(i===0?' class="on"':'')+'>'+x+'</button>'}).join('');
+buildTr();buildTe();
+</script>
+</body>
+</html>
